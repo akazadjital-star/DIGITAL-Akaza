@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and balance information.",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "balance": { "type": "number" },
+        "isMerchant": { "type": "boolean" },
+        "dateJoined": { "type": "number" },
+        "uid": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "banned": { "type": "boolean" },
+        "banReason": { "type": "string" }
+      },
+      "required": ["username", "email", "uid"]
+    },
+    "Package": {
+      "title": "Package",
+      "description": "Digital product package or subscription.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "color": { "type": "string" },
+        "description": { "type": "string" },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "durationDays": { "type": "number" },
+              "price": { "type": "number" }
+            }
+          }
+        },
+        "image": { "type": "string" },
+        "merchantId": { "type": "string" },
+        "merchantName": { "type": "string" },
+        "dateAdded": { "type": "number" }
+      },
+      "required": ["name", "options", "dateAdded"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase of a digital package.",
+      "type": "object",
+      "properties": {
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "totalPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["بانتظار الدفع", "قيد المراجعة", "قيد الانتظار", "بانتظار تأكيد المشتري", "مكتمل", "مرفوض", "في نزاع", "تم استرداد المبلغ"] },
+        "orderDate": { "type": "number" },
+        "paymentType": { "type": "string", "enum": ["wallet", "edahabia"] },
+        "merchantId": { "type": "string" },
+        "merchantName": { "type": "string" },
+        "accountData": {
+          "type": "object",
+          "properties": {
+            "email": { "type": "string" },
+            "pass": { "type": "string" },
+            "profile": { "type": "string" }
+          }
+        },
+        "deliveryTime": { "type": "number" },
+        "completionDate": { "type": "number" },
+        "disputeReason": { "type": "string" },
+        "disputeDate": { "type": "number" },
+        "rejectReason": { "type": "string" },
+        "paidAt": { "type": "number" }
+      },
+      "required": ["userEmail", "totalPrice", "status", "orderDate"]
+    },
+    "Recharge": {
+      "title": "Recharge",
+      "description": "Wallet balance recharge request.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["بانتظار الدفع", "قيد المراجعة", "مكتمل"] },
+        "date": { "type": "number" },
+        "paidAt": { "type": "number" }
+      },
+      "required": ["userId", "amount", "status", "date"]
+    },
+    "SupportTicket": {
+      "title": "Support Ticket",
+      "description": "Customer support inquiry.",
+      "type": "object",
+      "properties": {
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["قيد المراجعة", "تم الرد"] },
+        "date": { "type": "number" },
+        "adminReply": { "type": "string" }
+      },
+      "required": ["userEmail", "message", "status", "date"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "A conversation between a user and a merchant.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "merchantId": { "type": "string" },
+        "merchantName": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastMessageTime": { "type": "number" },
+        "participants": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["userId", "merchantId", "participants", "lastMessageTime"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A single message within a chat.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderType": { "type": "string", "enum": ["user", "merchant"] },
+        "text": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["chatId", "senderId", "text", "createdAt"]
+    },
+    "Merchant": {
+      "title": "Merchant",
+      "description": "Verified merchant account for selling packages.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "isVerified": { "type": "boolean" },
+        "dateAdded": { "type": "number" },
+        "balance": { "type": "number" }
+      },
+      "required": ["name", "username", "password"]
+    },
+    "MerchantRequest": {
+      "title": "Merchant Request",
+      "description": "Application to become a merchant.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "storeName": { "type": "string" },
+        "email": { "type": "string" },
+        "password": { "type": "string" },
+        "uid": { "type": "string" },
+        "idFront": { "type": "string" },
+        "idBack": { "type": "string" },
+        "dateRequested": { "type": "number" },
+        "status": { "type": "string", "enum": ["قيد المراجعة", "مقبول", "مرفوض"] }
+      },
+      "required": ["fullName", "email", "storeName", "idFront", "idBack"]
+    }
+  },
+  "firestore": {
+    "users": { "schema": "User", "description": "User profiles" },
+    "packages": { "schema": "Package", "description": "Available product packages" },
+    "orders": { "schema": "Order", "description": "Customer orders" },
+    "recharges": { "schema": "Recharge", "description": "Wallet recharge requests" },
+    "support_tickets": { "schema": "SupportTicket", "description": "Support inquiries" },
+    "merchants": { "schema": "Merchant", "description": "Active merchants" },
+    "merchant_requests": { "schema": "MerchantRequest", "description": "Merchant applications" },
+    "chats": { "schema": "Chat", "description": "Conversations between users and merchants" },
+    "chats/{chatId}/messages": { "schema": "ChatMessage", "description": "Messages inside a chat" }
+  }
+}
